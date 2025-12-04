@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortfolioPro - Build Your Amazing Portfolio</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-rocket"></i>
+                PortfolioPro
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#builder" class="nav-link">Builder</a></li>
+                <li class="nav-item"><a href="#templates" class="nav-link">Templates</a></li>
+                <li class="nav-item"><a href="#preview" class="nav-link">Preview</a></li>
+                <!-- Authentication Menu -->
+                <li class="nav-item" id="authSection">
+                    <div id="authButtons" class="auth-buttons">
+                        <button onclick="signInWithGoogle()" class="auth-btn google-btn">
+                            <i class="fab fa-google"></i> Sign In
+                        </button>
+                    </div>
+                    <div id="userInfo" class="user-info" style="display: none;">
+                        <img id="userAvatar" class="user-avatar" src="" alt="User Avatar">
+                        <span id="userName"></span>
+                        <button onclick="signOut()" class="sign-out-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Build Your <span class="gradient-text">Dream Portfolio</span></h1>
+            <p class="hero-subtitle animate-fade-in-delay">Create a stunning portfolio in minutes. Save and manage your work with secure authentication.</p>
+            <button class="cta-button animate-bounce" onclick="scrollToBuilder()">
+                Start Building <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-card card-1"></div>
+            <div class="floating-card card-2"></div>
+            <div class="floating-card card-3"></div>
+        </div>
+    </section>
+
+    <!-- Portfolio Builder Section -->
+    <section id="builder" class="builder-section">
+        <div class="container">
+            <h2 class="section-title">Build Your Portfolio</h2>
+            
+            <div class="auth-notice" id="authNotice" style="display: none;">
+                <div class="notice-content">
+                    <i class="fas fa-lock"></i>
+                    <p>Sign in to save your portfolio and access it from anywhere!</p>
+                </div>
+            </div>
+            
+            <div class="builder-container">
+                <!-- Form Side -->
+                <div class="form-side">
+                    <form id="portfolioForm" class="portfolio-form">
+                        <!-- Personal Information -->
+                        <div class="form-section active" id="personal-info">
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jobTitle">Job Title *</label>
+                                    <input type="text" id="jobTitle" name="jobTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone</label>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="bio">Professional Bio *</label>
+                                    <textarea id="bio" name="bio" rows="4" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location" name="location">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">Website</label>
+                                    <input type="url" id="website" name="website">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="form-section" id="social-links">
+                            <h3><i class="fas fa-share-alt"></i> Social Links</h3>
+                            <div class="social-inputs">
+                                <div class="social-input-group">
+                                    <i class="fab fa-linkedin"></i>
+                                    <input type="url" id="linkedin" name="linkedin" placeholder="LinkedIn Profile URL">
+                                </div>
+                                <div class="social-input-group">
+                                    <i class="fab fa-github"></i>
+                                    <input type="url" id="github" name="github" placeholder="GitHub Profile URL">
+                                </div>
+                                <div class="social-input-group">
+                                    <i class="fab fa-twitter"></i>
+                                    <input type="url" id="twitter" name="twitter" placeholder="Twitter Profile URL">
+                                </div>
+                                <div class="social-input-group">
+                                    <i class="fab fa-dribbble"></i>
+                                    <input type="url" id="dribbble" name="dribbble" placeholder="Dribbble Profile URL">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="form-section" id="skills">
+                            <h3><i class="fas fa-tools"></i> Skills & Expertise</h3>
+                            <div class="skills-container">
+                                <div class="skill-input-group">
+                                    <input type="text" id="skillInput" placeholder="Add a skill (e.g., JavaScript, UI/UX Design)">
+                                    <button type="button" onclick="addSkill()" class="add-skill-btn">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <div id="skillsList" class="skills-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="form-section" id="experience">
+                            <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                            <div id="experienceContainer">
+                                <div class="experience-item">
+                                    <input type="text" name="expTitle[]" placeholder="Job Title" required>
+                                    <input type="text" name="expCompany[]" placeholder="Company" required>
+                                    <input type="text" name="expDuration[]" placeholder="Duration (e.g., 2020-2022)" required>
+                                    <textarea name="expDescription[]" placeholder="Job Description"></textarea>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addExperience()" class="add-more-btn">
+                                <i class="fas fa-plus"></i> Add Another Position
+                            </button>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="form-section" id="education">
+                            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                            <div id="educationContainer">
+                                <div class="education-item">
+                                    <input type="text" name="eduDegree[]" placeholder="Degree" required>
+                                    <input type="text" name="eduInstitution[]" placeholder="Institution" required>
+                                    <input type="text" name="eduYear[]" placeholder="Year" required>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addEducation()" class="add-more-btn">
+                                <i class="fas fa-plus"></i> Add Another Education
+                            </button>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="form-section" id="projects">
+                            <h3><i class="fas fa-code"></i> Projects</h3>
+                            <div id="projectsContainer">
+                                <div class="project-item">
+                                    <input type="text" name="projectTitle[]" placeholder="Project Title" required>
+                                    <textarea name="projectDescription[]" placeholder="Project Description"></textarea>
+                                    <input type="url" name="projectLink[]" placeholder="Project URL (optional)">
+                                    <input type="text" name="projectTech[]" placeholder="Technologies Used">
+                                </div>
+                            </div>
+                            <button type="button" onclick="addProject()" class="add-more-btn">
+                                <i class="fas fa-plus"></i> Add Another Project
+                            </button>
+                        </div>
+
+                        <!-- Form Navigation -->
+                        <div class="form-navigation">
+                            <button type="button" class="nav-btn prev-btn" onclick="navigateForm(-1)">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="nav-btn next-btn" onclick="navigateForm(1)">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="button" class="nav-btn save-btn" onclick="savePortfolio()" id="saveBtn">
+                                <i class="fas fa-save"></i> Save Portfolio
+                            </button>
+                            <button type="button" class="nav-btn submit-btn" onclick="generatePortfolio()" id="submitBtn">
+                                Generate Portfolio <i class="fas fa-magic"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Preview Side -->
+                <div class="preview-side">
+                    <div class="preview-container">
+                        <div class="preview-header">
+                            <h3>Live Preview</h3>
+                            <div class="theme-selector">
+                                <button class="theme-btn active" data-theme="modern">Modern</button>
+                                <button class="theme-btn" data-theme="creative">Creative</button>
+                                <button class="theme-btn" data-theme="professional">Professional</button>
+                            </div>
+                        </div>
+                        <div id="livePreview" class="live-preview">
+                            <!-- Preview will be rendered here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="templates-section">
+        <div class="container">
+            <h2 class="section-title">Choose Your Template</h2>
+            <div class="templates-grid">
+                <div class="template-card" data-template="modern">
+                    <div class="template-preview template-1"></div>
+                    <h4>Modern</h4>
+                    <p>Clean and contemporary design</p>
+                </div>
+                <div class="template-card" data-template="creative">
+                    <div class="template-preview template-2"></div>
+                    <h4>Creative</h4>
+                    <p>Bold and artistic layout</p>
+                </div>
+                <div class="template-card" data-template="professional">
+                    <div class="template-preview template-3"></div>
+                    <h4>Professional</h4>
+                    <p>Corporate and elegant style</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Preview Section -->
+    <section id="preview" class="final-preview-section">
+        <div class="container">
+            <h2 class="section-title">Your Portfolio is Ready!</h2>
+            <div id="finalPreview" class="final-preview">
+                <!-- Final portfolio will be rendered here -->
+            </div>
+            <div class="action-buttons">
+                <button class="download-btn" onclick="downloadPortfolio()">
+                    <i class="fas fa-download"></i> Download Portfolio
+                </button>
+                <button class="deploy-btn" onclick="deployToVercel()">
+                    <i class="fas fa-cloud-upload-alt"></i> Deploy to Vercel
+                </button>
+                <button class="load-btn" onclick="loadSavedPortfolio()" id="loadBtn">
+                    <i class="fas fa-folder-open"></i> Load Saved Portfolio
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- Your Scripts -->
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/portfolio-builder.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
