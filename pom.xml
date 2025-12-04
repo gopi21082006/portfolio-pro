@@ -84,5 +84,27 @@
 			</releases>
 		</pluginRepository>
 	</pluginRepositories>
+	<!-- Add this to your pom.xml -->
+    <properties>
+    <java.version>17</java.version>
+    <!-- Render uses Java 17 by default -->
+	
+</properties>
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+                <executable>true</executable>
+                <!-- Add this for Render -->
+                <layers>
+                    <enabled>true</enabled>
+                </layers>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
 
 </project>

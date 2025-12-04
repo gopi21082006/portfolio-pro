@@ -65,3 +65,20 @@ public class AuthController {
         return ResponseEntity.ok("Auth service is healthy");
     }
 }
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+    
+    // ... existing code ...
+    
+    @GetMapping("/health")
+    public ResponseEntity<Map<String, String>> healthCheck() {
+        Map<String, String> response = new HashMap<>();
+        response.put("status", "UP");
+        response.put("timestamp", LocalDateTime.now().toString());
+        response.put("service", "PortfolioPro Backend");
+        return ResponseEntity.ok(response);
+    }
+    
+    // ... existing code ...
+}

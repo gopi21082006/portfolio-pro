@@ -1,0 +1,36 @@
+services:
+  # Backend Service
+  - type: web
+    name: portfoliopro-backend
+    env: java
+    buildCommand: cd backend/portfoliopro-backend && mvn clean package -DskipTests
+    startCommand: cd backend/portfoliopro-backend && java -jar target/*.jar
+    envVars:
+      - key: JAVA_VERSION
+        value: 17
+      - key: PORT
+        value: 8080
+    healthCheckPath: /api/auth/health
+    autoDeploy: true
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+
+  # Frontend Service
+  - type: web
+    name: portfoliopro-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://portfoliopro-backend.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
